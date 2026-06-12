@@ -1,0 +1,91 @@
+seed: 42
+device: cuda
+
+paths:
+  raw_data_dir: Data
+  artifacts_dir: artifacts
+
+data:
+  ticker: SPY
+  context_length: 64
+  horizon: 5
+  generated_length: 69
+  target: log_realized_vol
+  epsilon: 1.0e-8
+
+splits:
+  diffusion_search_train: ["1993-01-01", "2015-12-31"]
+  diffusion_search_val: ["2016-01-01", "2017-12-31"]
+  diffusion_final_train: ["1993-01-01", "2017-12-31"]
+  forecaster_search_train: ["1993-01-01", "2017-12-31"]
+  forecaster_search_val: ["2018-01-01", "2021-12-31"]
+  final_train: ["1993-01-01", "2021-12-31"]
+  test: ["2022-01-01", null]
+
+synthetic:
+  ratios: [0.01, 0.05, 0.10, 0.20]
+  pool_multiple: 5.0
+  candidate_batch_size: 128
+  num_candidate_batches: 100
+  random_repeats: 10
+
+generator:
+  type: tcn
+
+random_search:
+  diffusion_trials: 20
+  forecaster_trials_per_model: 25
+
+training:
+  diffusion_epochs: 200
+  forecaster_epochs: 80
+  early_stopping_patience: 15
+  early_stopping_min_delta: 1.0e-5
+  grad_clip: 1.0
+
+diffusion_selection:
+  lambda_std: 0.10
+  lambda_mean: 0.025
+  epsilon: 1.0e-8
+
+smoke:
+  enabled: true
+  max_windows: 512
+  diffusion_trials: 3
+  forecaster_trials_per_model: 1
+  diffusion_epochs: 20
+  forecaster_epochs: 1
+  synthetic_pool_size: 96
+  candidate_batch_size: 16
+  num_candidate_batches: 4
+  ratios: [0.025, 0.10]
+  random_repeats: 2
+
+pilot:
+  max_windows: null
+  diffusion_trials: 3
+  forecaster_trials_per_model: 3
+  diffusion_epochs: 5
+  forecaster_epochs: 5
+  synthetic_pool_size: 1000
+  candidate_batch_size: 32
+  num_candidate_batches: 20
+  ratios: [0.025, 0.05, 0.10]
+  random_repeats: 3
+
+full:
+  max_windows: null
+  diffusion_trials: 20
+  forecaster_trials_per_model: 25
+  diffusion_epochs: 200
+  forecaster_epochs: 80
+  synthetic_pool_size: null
+  candidate_batch_size: 128
+  num_candidate_batches: 100
+  ratios: [0.01, 0.05, 0.10, 0.20]
+  ratios_by_model:
+    tcn: [0.01, 0.05, 0.10, 0.20]
+    lstm: [0.01, 0.05, 0.10, 0.20]
+    transformer: [0.01, 0.05, 0.10, 0.20]
+    xgboost: [0.01, 0.05, 0.10, 0.20]
+  random_repeats: 10

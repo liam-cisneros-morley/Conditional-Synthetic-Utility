@@ -1,0 +1,5 @@
+model,setup,source,method,mse,rmse,mae
+lstm,tcn utility_selected,tcn,utility_selected,0.1436253488063812,0.3789793514248253,0.2962348759174347
+tcn,ensemble utility_selected,ensemble,utility_selected,0.2003036588430404,0.4475529676396308,0.3376514315605163
+transformer,lstm utility_selected,lstm,utility_selected,0.156797781586647,0.3959769962846921,0.3101416826248169
+xgboost,transformer utility_selected,transformer,utility_selected,0.155871108174324,0.394805152162841,0.3085978329181671

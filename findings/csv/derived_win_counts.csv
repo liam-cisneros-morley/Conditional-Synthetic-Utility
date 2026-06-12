@@ -1,0 +1,5 @@
+metric,value,denominator
+utility_beats_random_mean_pairs,10,16
+utility_beats_real_pairs,11,16
+random_mean_beats_real_pairs,10,16
+synthetic_single_run_beats_real_rows,21,32
